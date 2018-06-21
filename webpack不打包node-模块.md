@@ -22,5 +22,5 @@ externals = nodeModules
 方法2：通过webpack-node-externals 插件获取node API
 ```
 const nodeExternals = require('webpack-node-externals');
-externals = nodeExternals()
+externals: [nodeExternals()],
 ```
