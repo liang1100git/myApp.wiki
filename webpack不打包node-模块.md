@@ -17,10 +17,12 @@ var nodeModules = {};
 fs.readdirSync(path.resolve(__dirname, 'node_modules'))
     .filter(x => ['.bin'].indexOf(x) === -1)
     .forEach(mod => { nodeModules[mod] = `commonjs ${mod}`; });
+// 设置属性
 externals = nodeModules
 ```
 方法2：通过webpack-node-externals 插件获取node API
 ```
 const nodeExternals = require('webpack-node-externals');
+// 设置属性
 externals: [nodeExternals()],
 ```
